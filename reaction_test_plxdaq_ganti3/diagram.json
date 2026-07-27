@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "author": "Antigravity",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -150,
+      "left": 40,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_start",
+      "top": 200,
+      "left": -120,
+      "attrs": { "color": "green", "label": "START (25)" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_stop",
+      "top": 200,
+      "left": -20,
+      "attrs": { "color": "red", "label": "STOP (26)" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_reset",
+      "top": 200,
+      "left": 80,
+      "attrs": { "color": "black", "label": "RESET (27)" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn_mode",
+      "top": 200,
+      "left": 180,
+      "attrs": { "color": "blue", "label": "MODE (32)" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "top": -90,
+      "left": -80,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -30,
+      "left": -80,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": -60,
+      "left": -200,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    
+    [ "esp:21", "lcd:SDA", "green", [ "v-30", "h60" ] ],
+    [ "esp:22", "lcd:SCL", "blue", [ "v-40", "h80" ] ],
+    [ "esp:5V", "lcd:VCC", "red", [ "v-50", "h100" ] ],
+    [ "esp:GND.1", "lcd:GND", "black", [ "v-60", "h120" ] ],
+    
+    [ "esp:25", "btn_start:1.l", "green", [ "v30", "h-140" ] ],
+    [ "btn_start:2.l", "esp:GND.1", "black", [ "v30", "h150" ] ],
+    
+    [ "esp:26", "btn_stop:1.l", "red", [ "v40", "h-50" ] ],
+    [ "btn_stop:2.l", "esp:GND.1", "black", [ "v40", "h50" ] ],
+    
+    [ "esp:27", "btn_reset:1.l", "black", [ "v50", "h30" ] ],
+    [ "btn_reset:2.l", "esp:GND.1", "black", [ "v50", "h-50" ] ],
+    
+    [ "esp:32", "btn_mode:1.l", "blue", [ "v60", "h100" ] ],
+    [ "btn_mode:2.l", "esp:GND.1", "black", [ "v60", "h-150" ] ],
+    
+    [ "esp:18", "r1:1", "orange", [ "h-50" ] ],
+    [ "r1:2", "led:A", "orange", [] ],
+    [ "led:C", "esp:GND.2", "black", [ "v-20", "h100" ] ],
+    
+    [ "esp:19", "buzzer:PIN", "purple", [ "h-120" ] ],
+    [ "buzzer:GND", "esp:GND.2", "black", [ "v-30", "h150" ] ]
+  ]
+}

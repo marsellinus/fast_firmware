@@ -1,0 +1,3 @@
+[wokwi]
+version = 1
+firmware = "reaction_test_plxdaq_ganti3/reaction_test_plxdaq_ganti3.ino.esp32.bin"

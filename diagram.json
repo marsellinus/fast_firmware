@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "author": "Antigravity",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 120,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "top": 420,
+      "left": -40,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "ledres",
+      "top": 420,
+      "left": 40,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 420,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "start",
+      "top": -40,
+      "left": -120,
+      "attrs": {
+        "label": "START",
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "stop",
+      "top": -40,
+      "left": 20,
+      "attrs": {
+        "label": "STOP",
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "reset",
+      "top": 120,
+      "left": -120,
+      "attrs": {
+        "label": "RESET",
+        "color": "yellow"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "mode",
+      "top": 120,
+      "left": 20,
+      "attrs": {
+        "label": "MODE",
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 208,
+      "left": -167.2,
+      "attrs": {
+        "pins": "i2c"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "lcd1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd1:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd1:SDA",
+      "esp:21",
+      "green",
+      []
+    ],
+    [
+      "lcd1:SCL",
+      "esp:22",
+      "blue",
+      []
+    ],
+    [
+      "start:1.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "start:2.l",
+      "esp:25",
+      "green",
+      []
+    ],
+    [
+      "stop:1.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "stop:2.l",
+      "esp:27",
+      "green",
+      []
+    ],
+    [
+      "reset:1.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "reset:2.l",
+      "esp:26",
+      "orange",
+      []
+    ],
+    [
+      "mode:1.l",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "mode:2.l",
+      "esp:14",
+      "gray",
+      []
+    ],
+    [
+      "led:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "led:A",
+      "ledres:2",
+      "red",
+      []
+    ],
+    [
+      "ledres:1",
+      "esp:32",
+      "yellow",
+      []
+    ],
+    [
+      "buzzer:1",
+      "esp:33",
+      "red",
+      []
+    ],
+    [
+      "buzzer:2",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
